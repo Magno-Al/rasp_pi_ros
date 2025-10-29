@@ -1,0 +1,23 @@
+services:
+  ros_robot:
+    build: .
+    image: ammag/ros-humble-pi
+
+    network_mode: host
+
+    privileged: true
+
+    volumes:
+      - /usr/share/libcamera:/usr/share/libcamera:ro
+
+      - /run/udev:/run/udev:ro
+
+      - .:/ros_ws
+
+    environment:
+      - LIBCAMERA_LOG_LEVELS=*:3
+
+    tty: true
+    stdin_open: true
+
+    working_dir: /ros_ws
